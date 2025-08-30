@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blackjack Edge AI — Masterclass</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">♠︎</div>
+      <div class="title">
+        <h1>Blackjack <span>Edge AI</span></h1>
+        <p class="sub">Masterclass trainer • basic strategy + pro deviations + count-aware betting</p>
+      </div>
+    </div>
+    <div class="status">
+      <span id="tcBadge" class="badge">TC: 0.00</span>
+      <span id="edgeBadge" class="badge muted">Edge: ~0.0%</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel glass">
+      <h2>1) Table & Bankroll</h2>
+      <div class="grid">
+        <label>Bankroll ($)
+          <input id="bankroll" type="number" value="500" min="1" step="1">
+        </label>
+        <label>Min Bet
+          <input id="minbet" type="number" value="10" min="1" step="1">
+        </label>
+        <label>Decks in shoe
+          <input id="decks" type="number" value="6" min="1" step="1">
+        </label>
+        <label>Dealer hits soft 17?
+          <select id="h17">
+            <option value="true">Yes (H17)</option>
+            <option value="false">No (S17)</option>
+          </select>
+        </label>
+        <label>Double after split (DAS)?
+          <select id="das">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </label>
+        <label>Surrender
+          <select id="surr">
+            <option value="late">Late</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <h2>2) Cards & Count</h2>
+      <div class="flex wrap gap">
+        <div class="block">
+          <div class="hint">Dealer Upcard</div>
+          <div id="dealerHand" class="cards"></div>
+          <div id="dealerPicker" class="picker"></div>
+          <div class="row">
+            <button id="clearDealer" class="btn subtle">Clear Dealer</button>
+          </div>
+        </div>
+        <div class="block">
+          <div class="hint">Your Hand</div>
+          <div id="playerHand" class="cards"></div>
+          <div id="playerPicker" class="picker"></div>
+          <div class="row">
+            <button id="undoPlayer" class="btn subtle">Undo</button>
+            <button id="clearPlayer" class="btn subtle">Clear Player</button>
+          </div>
+        </div>
+        <div class="block">
+          <div class="hint">Hi-Lo Count Tracker</div>
+          <div class="counter">
+            <div class="row">
+              <button class="btn chip red" data-rc="-1">10/J/Q/K/A</button>
+              <button class="btn chip neutral" data-rc="0">7/8/9</button>
+              <button class="btn chip green" data-rc="+1">2/3/4/5/6</button>
+            </div>
+            <div class="row">
+              <label>Running Count
+                <input id="rc" type="number" value="0" step="1">
+              </label>
+              <label>Decks Remaining
+                <input id="dr" type="number" value="4.5" step="0.5" min="0.5">
+              </label>
+            </div>
+            <div class="row small">
+              <span>True Count:</span>
+              <strong id="tcOut">0.00</strong>
+            </div>
+          </div>
+          <div class="row">
+            <button id="decideBtn" class="btn primary">Decide Best Play</button>
+            <button id="demoBtn" class="btn ghost">Demo: 8,J vs 10</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <h2>3) Decision</h2>
+      <div id="decision" class="decision"></div>
+      <div id="notes" class="notes"></div>
+    </section>
+
+    <section class="panel glass">
+      <h2>4) Prompts (copy)</h2>
+      <div class="grid">
+        <label>Role Prompt
+          <textarea readonly rows="4">ROLE: Expert blackjack AI. Use basic strategy, Illustrious-18 style count deviations, and EV awareness. Compute true count (Hi-Lo) from running count & decks remaining. Recommend the single best action (Hit/Stand/Double/Split/Surrender) and next-hand bet (≤5% bankroll) using a count-based ramp. Never recommend side bets except Insurance at TC ≥ +3. Output JSON only: {action, bet_next, explanation}.</textarea>
+        </label>
+        <label>Per-Hand Prompt
+          <textarea readonly rows="4">INPUT: player={{PLAYER}}, dealer={{UP}}, bankroll={{BANKROLL}}, rules={H17: {{H17}}, DAS: {{DAS}}, surrender: "{{SURR}}"}, count={RC: {{RC}}, DR: {{DR}}}. TASK: TC=RC/DR; start with basic strategy; apply index deviations; suggest next bet using ramp; return JSON {action, bet_next, explanation}.</textarea>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2025 • Blackjack Edge AI • Training tool only. Online casinos often reshuffle each hand; counting edge may not apply.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
